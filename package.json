@@ -1,0 +1,77 @@
+{
+  "name": "bigfile-viewer",
+  "displayName": "Big File Viewer",
+  "description": "Read-only, chunked/virtualized viewer for large JSON, CSV, and log files that VS Code's default editor struggles to open.",
+  "version": "0.1.0",
+  "publisher": "async360",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "large files",
+    "big file",
+    "json",
+    "csv",
+    "log",
+    "viewer",
+    "performance"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Async360/vscode-bigfile-viewer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Async360/vscode-bigfile-viewer/issues"
+  },
+  "activationEvents": [],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "bigfileViewer.openFile",
+        "title": "Big File Viewer: Open Large File..."
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "bigfileViewer.editor",
+        "displayName": "Big File Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.json"
+          },
+          {
+            "filenamePattern": "*.csv"
+          },
+          {
+            "filenamePattern": "*.log"
+          },
+          {
+            "filenamePattern": "*.txt"
+          }
+        ],
+        "priority": "option"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "pretest": "npm run compile",
+    "test": "node --test out/test/*.test.js",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "typescript": "^5.4.0"
+  }
+}
